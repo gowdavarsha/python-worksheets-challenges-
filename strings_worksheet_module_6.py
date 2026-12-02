@@ -200,3 +200,183 @@ print(s.translate(str.maketrans(",.", ".,")))
 q(15)
 s = "abc"
 print([("".join(p)) for p in permutations(s)])
+
+
+# 16. Detect URLs Within a String
+# Explanation: Extract all URLs from the string.
+# Input: "Check this link: https://openai.com and http://github.com"
+# Expected Output: URLs found: ['https://openai.com', 'http://github.com']
+q(16)
+s = "Check this link: https://openai.com and http://github.com"
+print("URLs found:", re.findall(r"https?://\S+", s))
+
+
+# 17. Execute Code Stored in a String
+# Explanation: Run the code present in the string (useful but risky if input is untrusted).
+# Input: "print(5+2)"
+# Expected Output: 7
+q(17)
+code = "print(5+2)"
+exec(code)
+
+
+# 18. Print the Middle Character of a String
+# Explanation: Display the character(s) at the center of the string.
+# Input: "python"
+# Expected Output: Middle character: 't' and 'h'
+q(18)
+s = "python"
+mid = len(s) // 2
+if len(s) % 2 == 0:
+    print(f"Middle character: '{s[mid - 1]}' and '{s[mid]}'")
+else:
+    print(f"Middle character: '{s[mid]}'")
+
+
+# 19. Convert Integer to String and Vice Versa
+# Explanation: Change a number to a string, and a string of digits to an integer.
+# Input: Integer = 123, String = "456"
+# Expected Output:
+# Integer to string: '123'
+# String to integer: 456
+q(19)
+num = 123
+text = "456"
+print("Integer to string:", repr(str(num)))
+print("String to integer:", int(text))
+
+
+# 20. Split a String into a List of Characters
+# Explanation: Break the string into individual characters.
+# Input: "dog"
+# Expected Output: ['d', 'o', 'g']
+q(20)
+s = "dog"
+print(list(s))
+
+
+# 21. Convert a List or Tuple of Characters to a String
+# Explanation: Combine list/tuple elements into a single string.
+# Input: ['p', 'y', 't', 'h', 'o', 'n']
+# Expected Output: "python"
+q(21)
+chars = ['p', 'y', 't', 'h', 'o', 'n']
+print("".join(chars))
+
+
+# 22. Sort a List of Strings Alphabetically
+# Explanation: Arrange the list of strings in lexicographical order.
+# Input: ["pear", "apple", "banana"]
+# Expected Output: ['apple', 'banana', 'pear']
+q(22)
+fruits = ["pear", "apple", "banana"]
+print(sorted(fruits))
+
+
+# 23. Convert a String to a Set (Unique Characters)
+# Explanation: Keep only unique characters from the string.
+# Input: "balloon"
+# Expected Output: {'b', 'a', 'l', 'o', 'n'}
+q(23)
+s = "balloon"
+print(set(s))
+
+
+# 24. Generate All Valid IP Addresses from a String
+# Explanation: Given a string of digits, form all possible valid IP addresses.
+# Input: "25525511135"
+# Expected Output: ['255.255.11.135', '255.255.111.35']
+q(24)
+s = "25525511135"
+ips = []
+for i in range(1, 4):
+    for j in range(1, 4):
+        for k in range(1, 4):
+            l = len(s) - i - j - k
+            if 1 <= l <= 3:
+                parts = [s[:i], s[i:i + j], s[i + j:i + j + k], s[i + j + k:]]
+                valid = True
+                for p in parts:
+                    if int(p) > 255 or str(int(p)) != p:
+                        valid = False
+                if valid:
+                    ips.append(".".join(parts))
+print(ips)
+
+
+# 25. Convert Numeric Words to Actual Numbers
+# Explanation: Replace words like 'one', 'two' with their numeric equivalents.
+# Input: "I have one apple and two oranges."
+# Expected Output: "I have 1 apple and 2 oranges."
+q(25)
+s = "I have one apple and two oranges."
+nums = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4",
+        "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10"}
+result = []
+for w in s.split():
+    core = w.strip(".,!?")
+    if core.lower() in nums:
+        w = w.replace(core, nums[core.lower()])
+    result.append(w)
+print(" ".join(result))
+
+
+# 26. Find the Location of a Word in a String
+# Explanation: Find the index where a word first appears in the string.
+# Input: String = "welcome to python", Word = "python"
+# Expected Output: Position: 11
+q(26)
+s = "welcome to python"
+word = "python"
+print("Position:", s.find(word))
+
+
+# 27. Frequency of Consecutive Characters
+# Explanation: Count how many times each character repeats in sequence.
+# Input: "aabccddd"
+# Expected Output: {'a': 2, 'b': 1, 'c': 2, 'd': 3}
+q(27)
+s = "aabccddd"
+freq = {}
+i = 0
+while i < len(s):
+    j = i
+    while j < len(s) and s[j] == s[i]:
+        j += 1
+    freq[s[i]] = j - i
+    i = j
+print(freq)
+
+
+# 28. Rotate a String by k Positions
+# Explanation: Shift characters in the string to the right by k positions.
+# Input: String = "hello", k = 2
+# Expected Output: "lohel"
+q(28)
+s = "hello"
+k = 2 % len(s)
+print(s[-k:] + s[:-k])
+
+
+# 29. Minimum Rotations to Get the Original String
+# Explanation: Count the rotations needed for a string to return to its original form.
+# Input: "abcde"
+# Expected Output: 5
+q(29)
+s = "abcde"
+for i in range(1, len(s) + 1):
+    if s[i:] + s[:i] == s:
+        print(i)
+        break
+
+
+# 30. Count Frequency of Words in String (Short Form)
+# Explanation: Show how many times each word appears.
+# Input: "apple apple orange"
+# Expected Output: {'apple': 2, 'orange': 1}
+q(30)
+s = "apple apple orange"
+freq = {}
+for w in s.split():
+    freq[w] = freq.get(w, 0) + 1
+print(freq)
