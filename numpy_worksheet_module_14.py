@@ -6,7 +6,6 @@ def q(n):
 
 
 # Q1: Create a 1D Array
-# Story: You want to store the marks of 4 students in one fast array.
 # Sample Input: marks = [1, 2, 3, 4]
 # Sample Output: [1 2 3 4]
 q(1)
