@@ -5,7 +5,7 @@ def q(n):
     print(f"\n--- Q{n} ---")
 
 
-# Q1: Create a 1D Array
+# Q1: Create a 1D Array 
 # Sample Input: marks = [1, 2, 3, 4]
 # Sample Output: [1 2 3 4]
 q(1)
